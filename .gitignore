@@ -1,0 +1,12 @@
+backend/.venv/
+**/__pycache__/
+*.py[cod]
+**/.env
+*.db
+*.db-shm
+*.db-wal
+*.sqlite3
+frontend/node_modules/
+frontend/dist/
+.DS_Store
+.vscode/

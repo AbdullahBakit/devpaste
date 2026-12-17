@@ -1,0 +1,46 @@
+@startuml DevPaste_UseCase
+left to right direction
+skinparam packageStyle rectangle
+
+actor "Guest" as G
+actor "User" as U
+actor "Moderator" as M
+actor "Dev" as D
+actor "CLI Client" as CLI
+actor "System Scheduler" as SYS
+
+G <|-- U
+U <|-- M
+M <|-- D
+
+rectangle "DevPaste System" {
+  usecase "UC-03: View / Raw Fetch Shared Doc" as UC3
+  usecase "UC-04: Unlock Passworded Doc" as UC4
+  usecase "UC-05: Consume Burn-After-Read" as UC5
+  usecase "UC-08: Register & Login" as UC8
+  usecase "UC-01 / UC-09: Create & Fill Personal Doc" as UC9
+  usecase "UC-10: View Storage Usage & Quota" as UC10
+  usecase "UC-11: Delete Doc & Reclaim Space" as UC11
+  usecase "UC-06: Live Collaborative Edit (WS)" as UC6
+  usecase "UC-02: Pipe Output via CLI (API Key)" as UC2
+  usecase "UC-12: Moderate Public Docs & Suspend Users" as UC12
+  usecase "UC-13: Manage User Roles & Quotas" as UC13
+  usecase "UC-14: View Global Metrics & Audit Logs" as UC14
+  usecase "UC-07: Purge Expired Docs & Refund Quota" as UC7
+}
+
+G --> UC3
+G --> UC4
+G --> UC5
+G --> UC8
+U --> UC9
+U --> UC10
+U --> UC11
+U --> UC6
+CLI --> UC2
+UC2 ..> UC9 : <<include>>
+M --> UC12
+D --> UC13
+D --> UC14
+SYS --> UC7
+@enduml
